@@ -267,13 +267,68 @@
 
     .close-modal-btn:hover { background: #e2e6ea; color: #22262a; }
 
-    #kvest-chat-box {
+       #kvest-chat-box {
       flex: 1;
       width: 100%;
       height: 100%;
       position: relative;
       overflow: hidden;
-      background: #E6F0EC;
+      background: linear-gradient(180deg, #eef5f2 0%, #e1ece7 100%);
+    }
+
+    /* Приветственный текст внутри зелёного поля, пока чат свёрнут */
+    .chat-welcome-screen {
+      position: absolute;
+      inset: 0;
+      padding: 28px 26px 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .welcome-badge {
+      background: rgba(59, 110, 140, 0.12);
+      color: #3b6e8c;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .chat-welcome-screen h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #22262a;
+      line-height: 1.35;
+    }
+
+    .chat-welcome-screen p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #4f5861;
+      max-width: 400px;
+    }
+
+    .robot-pointer {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #3b6e8c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      animation: pulseDown 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
     }
 
     #kvest-chat-box > div {
@@ -285,7 +340,9 @@
       right: auto !important;
       box-shadow: none !important;
       border-radius: 0 !important;
+      z-index: 2;
     }
+
 
     /* Нижний блок с дисклеймером и офертой */
     .legal-footer {
@@ -362,7 +419,23 @@
           <button id="closeModalBtn" class="close-modal-btn" type="button" title="Вернуться на главную">✕</button>
         </header>
 
-        <div id="kvest-chat-box"></div>
+               <div id="kvest-chat-box">
+          <div class="chat-welcome-screen">
+            <span class="welcome-badge">Интерактивный тренажёр самопознания</span>
+            <h2>Пространство «Квестология»</h2>
+            <p>
+              Это бережный диалог с ИИ-проводником, который помогает разобраться в запутанных ситуациях, увидеть привычные сценарии и сделать шаг к внутренним изменениям.
+            </p>
+            <p>
+              Никаких оценок и сложных терминов — только вопросы, помогающие услышать себя.
+            </p>
+            <div class="robot-pointer">
+              <span>Нажми на робота ниже, чтобы начать</span>
+              <span style="font-size: 1.25rem;">↓</span>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- ПРАВЫЙ БЛОК (сюда потом добавите ссылки или материалы) -->
