@@ -318,18 +318,20 @@
       max-width: 400px;
     }
 
-       .robot-pointer {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #3b6e8c;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+          /* Красивая визуальная кнопка внизу приветствия */
+    .visual-start-btn {
+      margin-top: 14px;
+      display: inline-block;
+      background-color: #3b6e8c;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 12px 30px;
+      border-radius: 26px;
+      box-shadow: 0 6px 18px rgba(59, 110, 140, 0.22);
     }
 
-           #kvest-chat-box > div,
+    #kvest-chat-box > div,
     #kvest-chat-box > div > div,
     #kvest-chat-box iframe {
       width: 100% !important;
@@ -343,6 +345,13 @@
       border-radius: 0 !important;
       z-index: 2;
     }
+
+    /* Прячем саму иконку-робота в углу, но оставляем её кликабельной */
+    #kvest-chat-box button {
+      opacity: 0 !important;
+      cursor: pointer !important;
+    }
+
 
     /* Возвращаем круглую кнопку-робота строго вниз по центру под стрелку */
     #kvest-chat-box > div > button {
