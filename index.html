@@ -374,14 +374,11 @@
       opacity: 1 !important;
     }
 
-    
     #kvest-chat-box.chat-active > div {
       margin-top: -48px !important;
       height: calc(100% + 48px) !important;
       max-height: calc(100% + 48px) !important;
     }
-
-
 
     /* Нижний блок с дисклеймером и офертой */
     .legal-footer {
@@ -474,7 +471,6 @@
           
         </div>
 
-
       </div>
 
       <!-- ПРАВЫЙ БЛОК (сюда потом добавите ссылки или материалы) -->
@@ -542,6 +538,10 @@
           set: function(val) {
             if (val && val.options) {
               val.options.embedmentContainer = { id: 'kvest-chat-box', enabled: true };
+              
+                        if (localStorage.getItem('kvestologia_visited') && val.options.sessionByUserMessage) {
+            val.options.sessionByUserMessage.welcomemessage = 'С возвращением в пространство Квестологии! Нажми кнопку ниже, чтобы продолжить';
+          }
             }
             _attrs = val;
           }
@@ -565,6 +565,8 @@
     const chatBoxEl = document.getElementById('kvest-chat-box');
     chatBoxEl.addEventListener('click', function() {
       chatBoxEl.classList.add('chat-active');
+            localStorage.setItem('kvestologia_visited', 'true');
+
     });
 
     // При закрытии окна сбрасываем состояние обратно
