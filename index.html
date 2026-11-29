@@ -351,7 +351,7 @@
       opacity: 0 !important;
       cursor: pointer !important;
     }
-/* Аккуратно закрываем белую иконку-робота в углу в цвет фона карточки */
+    /* Аккуратно закрываем белую иконку-робота в углу, пока чат не открыт */
     #kvest-chat-box::after {
       content: "";
       position: absolute;
@@ -362,7 +362,20 @@
       background-color: #eef5f2;
       z-index: 3;
       pointer-events: none;
+      transition: opacity 0.2s ease;
     }
+
+    /* Когда чат открыт — убираем квадратик и прячем внутренний крестик виджета вверх */
+    #kvest-chat-box.chat-active::after {
+      opacity: 0;
+    }
+
+    #kvest-chat-box.chat-active > div {
+      margin-top: -48px !important;
+      height: calc(100% + 48px) !important;
+      max-height: calc(100% + 48px) !important;
+    }
+
 
 
     /* Нижний блок с дисклеймером и офертой */
@@ -543,6 +556,17 @@
     closeModalBtn.addEventListener('click', function() {
       chatModal.classList.remove('open');
     });
+        // При клике по экрану чата убираем маскировочный квадратик и прячем лишний крестик
+    const chatBoxEl = document.getElementById('kvest-chat-box');
+    chatBoxEl.addEventListener('click', function() {
+      chatBoxEl.classList.add('chat-active');
+    });
+
+    // При закрытии окна сбрасываем состояние обратно
+    closeModalBtn.addEventListener('click', function() {
+      chatBoxEl.classList.remove('chat-active');
+    });
+
   </script>
 
 </body>
