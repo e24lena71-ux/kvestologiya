@@ -369,7 +369,12 @@
     #kvest-chat-box.chat-active::after {
       opacity: 0;
     }
+    /* Возвращаем видимость кнопке «Начать» и кнопке отправки, когда чат открыт */
+    #kvest-chat-box.chat-active button {
+      opacity: 1 !important;
+    }
 
+    
     #kvest-chat-box.chat-active > div {
       margin-top: -48px !important;
       height: calc(100% + 48px) !important;
