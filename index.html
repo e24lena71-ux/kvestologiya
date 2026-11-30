@@ -536,7 +536,7 @@
       soundBtn.classList.add('hidden');
     });
 
-    // Открытие окна и загрузка чата по клику на «Твой ход»
+        // Открытие окна и загрузка чата по клику на «Твой ход»
     ctaButton.addEventListener('click', function() {
       chatModal.classList.add('open');
 
@@ -550,13 +550,11 @@
           set: function(val) {
             if (val && val.options) {
               val.options.embedmentContainer = { id: 'kvest-chat-box', enabled: true };
-              
             }
             _attrs = val;
           }
         });
 
-        // Защищённая сборка адреса виджета, чтобы редактор его не обрезал
         var host = ['https:/', '/bot.', 'jaicp.', 'com/chatwidget/'].join('');
         var token = 'EzGQTMKa:e0ad90bb3a75aee04ef2352161a74420e95edbb9';
         var wScript = document.createElement('script');
@@ -570,7 +568,8 @@
     closeModalBtn.addEventListener('click', function() {
       chatModal.classList.remove('open');
     });
-        // При клике по экрану чата убираем маскировочный квадратик и прячем лишний крестик
+
+    // При клике по экрану чата убираем маскировочный квадратик и прячем лишний крестик
     const chatBoxEl = document.getElementById('kvest-chat-box');
     chatBoxEl.addEventListener('click', function() {
       chatBoxEl.classList.add('chat-active');
@@ -585,6 +584,7 @@
 
 </body>
 </html>
+
 
 
 
