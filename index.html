@@ -406,7 +406,7 @@
       text-decoration: underline;
     }
 
-           /* Адаптация для телефонов и планшетов */
+               /* Адаптация для телефонов и планшетов */
     @media (max-width: 1024px) {
       .workspace-grid {
         flex-direction: column;
@@ -417,21 +417,42 @@
         width: 100%;
       }
       .modal-card {
-        height: 82vh;
-        min-height: 560px;
+        height: 85vh;
+        min-height: 580px;
       }
-      /* На телефоне возвращаем плашку внутрь карточки, чтобы она не обрезалась сверху */
+      /* На телефоне убираем серую заглушку, чтобы она не перекрывала текст */
+      #kvest-chat-box::after {
+        display: none !important;
+      }
+      /* Выравниваем приветственный текст строго под шапкой с нормальными отступами */
+      .chat-welcome-screen {
+        padding: 18px 18px 24px !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+      }
       .welcome-badge {
-        margin-top: -12px;
-        margin-bottom: 14px;
+        margin-top: 0 !important;
+        margin-bottom: 6px !important;
       }
-      /* На телефоне сильнее подтягиваем внутренний крестик виджета вверх */
+      .chat-welcome-screen h2 {
+        font-size: 1.25rem !important;
+      }
+      .chat-welcome-screen p {
+        font-size: 0.94rem !important;
+        line-height: 1.45 !important;
+      }
+      .visual-start-btn {
+        margin-top: 10px !important;
+        padding: 10px 24px !important;
+      }
+      /* Когда чат открыт на телефоне — прячем внутренний крестик ✕ виджета под шапку */
       #kvest-chat-box.chat-active > div {
         margin-top: -58px !important;
         height: calc(100% + 58px) !important;
         max-height: calc(100% + 58px) !important;
       }
     }
+
 
 
           /* Всплывающее окно с текстом Оферты */
