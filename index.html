@@ -412,6 +412,96 @@
       .side-panel { max-width: 560px; width: 100%; }
       .modal-card { height: 74vh; }
     }
+        /* Всплывающее окно с текстом Оферты */
+    .oferta-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 26, 0.65);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      z-index: 20000;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .oferta-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .oferta-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 84vh;
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .oferta-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      background: #f8f9fa;
+    }
+
+    .oferta-header h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #22262a;
+    }
+
+    .oferta-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #3a4046;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .oferta-body h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #22262a;
+      margin-top: 6px;
+    }
+
+    .oferta-footer {
+      padding: 14px 24px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: flex-end;
+      background: #ffffff;
+    }
+
+    .oferta-accept-btn {
+      background-color: #3b6e8c;
+      color: #ffffff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .oferta-accept-btn:hover { background-color: #2d556d; }
+
   </style>
 </head>
 <body>
@@ -489,15 +579,43 @@
       <aside class="side-panel">
         <h3>Полезные материалы</h3>
         <p>Место для дополнительных материалов, заметок или навигации по разделам.</p>
-        <a href="#oferta" class="side-link" onclick="alert('Здесь откроется текст вашей оферты'); return false;">📄 Договор оферты</a>
       </aside>
 
     </div>
 
-        <!-- НИЖНИЙ БЛОК С ПРЕДУПРЕЖДЕНИЕМ И ОФЕРТОЙ -->
+            <!-- НИЖНИЙ БЛОК С ПРЕДУПРЕЖДЕНИЕМ И ОФЕРТОЙ -->
     <footer class="legal-footer">
-      Сервис «Квестология» является информационно-образовательным тренажёром и не заменяет профессиональную медицинскую, психиатрическую или психотерапевтическую помощь. Продолжая диалог, вы принимаете условия <a href="#oferta" onclick="alert('Здесь откроется текст вашей оферты'); return false;">Пользовательского соглашения и Оферты</a>.
+      Сервис «Квестология» является информационно-образовательным тренажёром и не заменяет профессиональную медицинскую, психиатрическую или психотерапевтическую помощь. Продолжая диалог, вы принимаете условия <a href="#oferta" onclick="openOferta(); return false;">Пользовательского соглашения и Оферты</a>.
     </footer>
+
+  </div>
+  <!-- ОКНО ДОГОВОРА ОФЕРТЫ -->
+  <div id="ofertaModal" class="oferta-modal">
+    <div class="oferta-card">
+      <div class="oferta-header">
+        <h3>Публичная оферта и условия использования</h3>
+        <button id="closeOfertaX" class="close-modal-btn" type="button" title="Закрыть">✕</button>
+      </div>
+
+      <div class="oferta-body">
+        <p><strong>1. Общие положения</strong><br>
+        Настоящий документ является официальным предложением (публичной офертой) интерактивной площадки «Квестология» (далее — «Сервис») и определяет условия использования материалов и интерактивного диалогового модуля.</p>
+
+        <h4>2. Характер услуг и отказ от медицинской ответственности</h4>
+        <p>Сервис «Квестология» является <strong>информационно-образовательным тренажёром</strong> самопознания. Все материалы, сценарии и ответы ИИ-проводника носят исключительно ознакомительный, игровой и рефлексивный характер.</p>
+        <p>Сервис <strong>не оказывает медицинских, психиатрических или психотерапевтических услуг</strong>, не ставит диагнозы и не заменяет консультацию профильного врача или клинического психолога. При наличии острых кризисных состояний обратитесь за профессиональной медицинской помощью.</p>
+
+        <h4>3. Порядок использования и оплаты</h4>
+        <p>Начиная диалог с проводником, Пользователь подтверждает, что ознакомлен с условиями настоящей Оферты, достиг возраста 18 лет и принимает правила работы Сервиса.</p>
+
+        <h4>4. Реквизиты Исполнителя</h4>
+        <p>Здесь вы сможете указать свои данные: ФИО / статус самозанятого или ИП, ИНН и контактный e-mail для связи.</p>
+      </div>
+
+      <div class="oferta-footer">
+        <button id="closeOfertaBtn" class="oferta-accept-btn" type="button">Понятно, закрыть</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -578,6 +696,22 @@
     // При закрытии окна сбрасываем состояние обратно
     closeModalBtn.addEventListener('click', function() {
       chatBoxEl.classList.remove('chat-active');
+    });
+    // Управление окном Оферты
+    const ofertaModal = document.getElementById('ofertaModal');
+    function openOferta() {
+      ofertaModal.classList.add('open');
+    }
+    document.getElementById('closeOfertaX').addEventListener('click', function() {
+      ofertaModal.classList.remove('open');
+    });
+    document.getElementById('closeOfertaBtn').addEventListener('click', function() {
+      ofertaModal.classList.remove('open');
+    });
+    ofertaModal.addEventListener('click', function(e) {
+      if (e.target === ofertaModal) {
+        ofertaModal.classList.remove('open');
+      }
     });
 
   </script>
