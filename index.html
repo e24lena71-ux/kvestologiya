@@ -551,9 +551,6 @@
             if (val && val.options) {
               val.options.embedmentContainer = { id: 'kvest-chat-box', enabled: true };
               
-                        if (localStorage.getItem('kvestologia_visited') && val.options.sessionByUserMessage) {
-            val.options.sessionByUserMessage.welcomemessage = 'С возвращением в пространство Квестологии! Нажми кнопку ниже, чтобы продолжить';
-          }
             }
             _attrs = val;
           }
@@ -577,8 +574,6 @@
     const chatBoxEl = document.getElementById('kvest-chat-box');
     chatBoxEl.addEventListener('click', function() {
       chatBoxEl.classList.add('chat-active');
-            localStorage.setItem('kvestologia_visited', 'true');
-
     });
 
     // При закрытии окна сбрасываем состояние обратно
