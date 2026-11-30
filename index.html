@@ -406,25 +406,33 @@
       text-decoration: underline;
     }
 
-        // Убираем маскировочный квадратик при клике или касании пальцем на телефоне
-    const chatBoxEl = document.getElementById('kvest-chat-box');
-    function activateChat() {
-      chatBoxEl.classList.add('chat-active');
-    }
-    chatBoxEl.addEventListener('click', activateChat);
-    chatBoxEl.addEventListener('touchstart', activateChat, { passive: true });
-
-    // На iPhone клик сразу уходит внутрь iframe, поэтому ловим переход фокуса в окно чата
-    window.addEventListener('blur', function() {
-      if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
-        activateChat();
+           /* Адаптация для телефонов и планшетов */
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        flex-direction: column;
+        align-items: center;
       }
-    });
+      .side-panel {
+        max-width: 560px;
+        width: 100%;
+      }
+      .modal-card {
+        height: 82vh;
+        min-height: 560px;
+      }
+      /* На телефоне возвращаем плашку внутрь карточки, чтобы она не обрезалась сверху */
+      .welcome-badge {
+        margin-top: -12px;
+        margin-bottom: 14px;
+      }
+      /* На телефоне сильнее подтягиваем внутренний крестик виджета вверх */
+      #kvest-chat-box.chat-active > div {
+        margin-top: -58px !important;
+        height: calc(100% + 58px) !important;
+        max-height: calc(100% + 58px) !important;
+      }
+    }
 
-    // При закрытии окна сбрасываем состояние обратно
-    closeModalBtn.addEventListener('click', function() {
-      chatBoxEl.classList.remove('chat-active');
-    });
 
           /* Всплывающее окно с текстом Оферты */
     .oferta-modal {
