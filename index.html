@@ -408,28 +408,31 @@
 
                /* Адаптация для телефонов и планшетов */
     @media (max-width: 1024px) {
+      /* Прячем боковые карточки на телефоне, чтобы чат был строго по центру */
+      .side-panel {
+        display: none !important;
+      }
       .workspace-grid {
         flex-direction: column;
         align-items: center;
-      }
-      .side-panel {
-        max-width: 560px;
-        width: 100%;
+        justify-content: center;
       }
       .modal-card {
-        height: 84vh;
-        min-height: 540px;
+        height: 82vh;
+        min-height: 520px;
       }
-      /* Оставляем квадрат-заглушку на телефоне, чтобы закрыть белую иконку-робота в углу */
+      /* Заглушка прячет белую иконку-робота, но не задевает текст */
       #kvest-chat-box::after {
-        width: 85px !important;
-        height: 85px !important;
+        width: 72px !important;
+        height: 76px !important;
+        z-index: 3 !important;
       }
-      /* Компактные отступы на телефоне, чтобы кнопка «Перейти к диалогу» сразу помещалась в экран */
+      /* Текст приветствия всегда поверх заглушки, чтобы буквы не обрезались */
       .chat-welcome-screen {
-        padding: 12px 16px 16px !important;
-        justify-content: flex-start !important;
-        gap: 8px !important;
+        padding: 14px 16px 18px !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        z-index: 4 !important;
       }
       .welcome-badge {
         margin-top: 0 !important;
@@ -438,17 +441,17 @@
         padding: 4px 12px !important;
       }
       .chat-welcome-screen h2 {
-        font-size: 1.2rem !important;
+        font-size: 1.22rem !important;
         margin-bottom: 2px !important;
       }
       .chat-welcome-screen p {
-        font-size: 0.9rem !important;
-        line-height: 1.42 !important;
+        font-size: 0.92rem !important;
+        line-height: 1.45 !important;
       }
       .visual-start-btn {
-        margin-top: 8px !important;
-        padding: 10px 24px !important;
-        font-size: 0.9rem !important;
+        margin-top: 10px !important;
+        padding: 10px 26px !important;
+        font-size: 0.92rem !important;
       }
       /* Когда чат открыт на телефоне — прячем внутренний крестик ✕ виджета под шапку */
       #kvest-chat-box.chat-active > div {
@@ -457,9 +460,6 @@
         max-height: calc(100% + 58px) !important;
       }
     }
-
-
-
 
           /* Всплывающее окно с текстом Оферты */
     .oferta-modal {
