@@ -738,7 +738,7 @@
       chatModal.classList.remove('open');
     });
 
-       // При клике или касании на телефоне убираем маскировочный квадратик и лишний крестик
+          // При клике или касании на телефоне убираем маскировочный квадратик и лишний крестик
     const chatBoxEl = document.getElementById('kvest-chat-box');
     function activateChat() {
       chatBoxEl.classList.add('chat-active');
@@ -756,11 +756,6 @@
       chatBoxEl.classList.remove('chat-active');
     });
 
-
-    // При закрытии окна сбрасываем состояние обратно
-    closeModalBtn.addEventListener('click', function() {
-      chatBoxEl.classList.remove('chat-active');
-    });
     // Управление окном Оферты
     const ofertaModal = document.getElementById('ofertaModal');
     function openOferta() {
