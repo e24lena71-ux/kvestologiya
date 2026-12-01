@@ -738,10 +738,21 @@
       chatModal.classList.remove('open');
     });
 
-          // При клике или касании на телефоне убираем маскировочный квадратик и лишний крестик
+             // При клике или касании убираем приветственный экран и лишний крестик
     const chatBoxEl = document.getElementById('kvest-chat-box');
+    const welcomeScreenEl = document.querySelector('.chat-welcome-screen');
+    const visualStartBtn = document.querySelector('.visual-start-btn');
+
     function activateChat() {
       chatBoxEl.classList.add('chat-active');
+      if (welcomeScreenEl) {
+        welcomeScreenEl.classList.add('hidden');
+      }
+    }
+
+    if (visualStartBtn) {
+      visualStartBtn.addEventListener('click', activateChat);
+      visualStartBtn.addEventListener('touchstart', activateChat, { passive: true });
     }
     chatBoxEl.addEventListener('click', activateChat);
     chatBoxEl.addEventListener('touchstart', activateChat, { passive: true });
@@ -751,10 +762,14 @@
       }
     });
 
-    // При закрытии окна сбрасываем состояние обратно
+    // При закрытии окна по крестику возвращаем приветственный экран на место
     closeModalBtn.addEventListener('click', function() {
       chatBoxEl.classList.remove('chat-active');
+      if (welcomeScreenEl) {
+        welcomeScreenEl.classList.remove('hidden');
+      }
     });
+
 
     // Управление окном Оферты
     const ofertaModal = document.getElementById('ofertaModal');
