@@ -417,33 +417,38 @@
         width: 100%;
       }
       .modal-card {
-        height: 85vh;
-        min-height: 580px;
+        height: 84vh;
+        min-height: 540px;
       }
-      /* На телефоне убираем серую заглушку, чтобы она не перекрывала текст */
+      /* Оставляем квадрат-заглушку на телефоне, чтобы закрыть белую иконку-робота в углу */
       #kvest-chat-box::after {
-        display: none !important;
+        width: 85px !important;
+        height: 85px !important;
       }
-      /* Выравниваем приветственный текст строго под шапкой с нормальными отступами */
+      /* Компактные отступы на телефоне, чтобы кнопка «Перейти к диалогу» сразу помещалась в экран */
       .chat-welcome-screen {
-        padding: 18px 18px 24px !important;
+        padding: 12px 16px 16px !important;
         justify-content: flex-start !important;
-        gap: 10px !important;
+        gap: 8px !important;
       }
       .welcome-badge {
         margin-top: 0 !important;
-        margin-bottom: 6px !important;
+        margin-bottom: 4px !important;
+        font-size: 0.72rem !important;
+        padding: 4px 12px !important;
       }
       .chat-welcome-screen h2 {
-        font-size: 1.25rem !important;
+        font-size: 1.2rem !important;
+        margin-bottom: 2px !important;
       }
       .chat-welcome-screen p {
-        font-size: 0.94rem !important;
-        line-height: 1.45 !important;
+        font-size: 0.9rem !important;
+        line-height: 1.42 !important;
       }
       .visual-start-btn {
-        margin-top: 10px !important;
+        margin-top: 8px !important;
         padding: 10px 24px !important;
+        font-size: 0.9rem !important;
       }
       /* Когда чат открыт на телефоне — прячем внутренний крестик ✕ виджета под шапку */
       #kvest-chat-box.chat-active > div {
@@ -452,6 +457,7 @@
         max-height: calc(100% + 58px) !important;
       }
     }
+
 
 
 
