@@ -608,7 +608,7 @@
           <p>
             В реальной жизни мы редко относимся к проблемам так же спокойно. <strong>А что, если жизнь — это тоже большой квест?</strong>
           </p>
-          </p>
+          <p>
           Если сейчас кажется, что ты в тупике — давай спокойно разберёмся и найдём выход вместе.
           </p>
                     <div class="visual-start-btn">Перейти к диалогу 
@@ -730,11 +730,24 @@
       chatModal.classList.remove('open');
     });
 
-    // При клике по экрану чата убираем маскировочный квадратик и прячем лишний крестик
+       // При клике или касании на телефоне убираем маскировочный квадратик и лишний крестик
     const chatBoxEl = document.getElementById('kvest-chat-box');
-    chatBoxEl.addEventListener('click', function() {
+    function activateChat() {
       chatBoxEl.classList.add('chat-active');
+    }
+    chatBoxEl.addEventListener('click', activateChat);
+    chatBoxEl.addEventListener('touchstart', activateChat, { passive: true });
+    window.addEventListener('blur', function() {
+      if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+        activateChat();
+      }
     });
+
+    // При закрытии окна сбрасываем состояние обратно
+    closeModalBtn.addEventListener('click', function() {
+      chatBoxEl.classList.remove('chat-active');
+    });
+
 
     // При закрытии окна сбрасываем состояние обратно
     closeModalBtn.addEventListener('click', function() {
