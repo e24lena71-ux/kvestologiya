@@ -406,11 +406,10 @@
       text-decoration: underline;
     }
 
-                  /* Адаптация для телефонов и планшетов */
+                     /* Адаптация для телефонов и планшетов */
     @media (max-width: 1024px) {
-      /* Прячем боковые карточки, приветственный экран и серую заглушку, чтобы не было наложений */
+      /* Прячем только боковые карточки и серую заглушку, а приветственный экран ОСТАВЛЯЕМ */
       .side-panel,
-      .chat-welcome-screen,
       #kvest-chat-box::after {
         display: none !important;
       }
@@ -423,13 +422,45 @@
         height: 82vh;
         min-height: 520px;
       }
-      /* Прячем внутренний крестик ✕ виджета под шапку «Квестология» */
-      #kvest-chat-box > div {
+      .chat-welcome-screen {
+        padding: 14px 16px 18px !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        z-index: 4 !important;
+        background: linear-gradient(180deg, #eef5f2 0%, #e1ece7 100%);
+      }
+      .welcome-badge {
+        margin-top: 0 !important;
+        margin-bottom: 4px !important;
+        font-size: 0.72rem !important;
+        padding: 4px 12px !important;
+      }
+      .chat-welcome-screen h2 {
+        font-size: 1.22rem !important;
+        margin-bottom: 2px !important;
+      }
+      .chat-welcome-screen p {
+        font-size: 0.92rem !important;
+        line-height: 1.45 !important;
+      }
+      .visual-start-btn {
+        margin-top: 10px !important;
+        padding: 10px 26px !important;
+        font-size: 0.92rem !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+      }
+      /* Когда чат открыт на телефоне — полностью прячем приветствие и лишний крестик ✕ */
+      .chat-welcome-screen.hidden {
+        display: none !important;
+      }
+      #kvest-chat-box.chat-active > div {
         margin-top: -58px !important;
         height: calc(100% + 58px) !important;
         max-height: calc(100% + 58px) !important;
       }
     }
+
 
 
           /* Всплывающее окно с текстом Оферты */
