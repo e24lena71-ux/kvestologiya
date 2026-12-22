@@ -355,11 +355,24 @@
       z-index: 2;
     }
 
-    /* Прячем саму иконку-робота в углу, но оставляем её кликабельной */
-    #kvest-chat-box button {
+        /* Прячем только кнопку-робота в углу до открытия чата */
+    #kvest-chat-box:not(.chat-active) button {
       opacity: 0 !important;
       cursor: pointer !important;
     }
+
+    /* В открытом чате делаем кнопку отправки чёткой и синей */
+    #kvest-chat-box.chat-active button {
+      opacity: 1 !important;
+      background-color: #3B6E8C !important;
+      color: #FFFFFF !important;
+    }
+    #kvest-chat-box.chat-active button svg,
+    #kvest-chat-box.chat-active button path {
+      fill: #FFFFFF !important;
+      stroke: #FFFFFF !important;
+    }
+
     /* Аккуратно закрываем белую иконку-робота в углу, пока чат не открыт */
     #kvest-chat-box::after {
       content: "";
